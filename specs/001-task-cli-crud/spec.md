@@ -115,7 +115,38 @@ todos sus campos. `task-cli update <id> --title "Nuevo"` debe actualizar el tít
 
 ---
 
-### Historia de Usuario 4 - Completar y Eliminar Tareas (Prioridad: P4)
+### Historia de Usuario 4 - Iniciar Tareas (Prioridad: P4)
+
+El usuario necesita marcar una tarea como `in-progress` para señalar que está trabajando
+activamente en ella. Esto habilita el flujo de trabajo completo y permite que la protección
+de eliminación sea comprobable sin manipular la base de datos directamente.
+
+**Por qué esta prioridad**: Necesario para completar el ciclo de vida de la tarea y para
+que los escenarios de eliminación con confirmación sean verificables de forma automatizada.
+
+**Prueba Independiente**: Con una tarea pendiente, `task-cli start <id>` debe cambiar su
+estado a `in-progress`. Puede verificarse con `task-cli show <id>`.
+
+**Escenarios de Aceptación**:
+
+1. **Dado** que existe una tarea con ID 1 en estado `pending`, **cuando** el usuario ejecuta
+   `task-cli start 1`, **entonces** el estado cambia a `in-progress`, la fecha de modificación
+   se actualiza y se muestra confirmación.
+
+2. **Dado** que la tarea ya está en estado `in-progress`, **cuando** el usuario ejecuta
+   `task-cli start <id>`, **entonces** el sistema informa que la tarea ya está en progreso
+   y no realiza cambios (operación idempotente).
+
+3. **Dado** que la tarea está en estado `done`, **cuando** el usuario ejecuta
+   `task-cli start <id>`, **entonces** el sistema muestra un error indicando que una tarea
+   completada no puede volver a `in-progress`, y termina con código de salida 1.
+
+4. **Dado** que el ID no existe, **cuando** el usuario ejecuta `task-cli start 999`,
+   **entonces** el sistema muestra un error claro y termina con código de salida 1.
+
+---
+
+### Historia de Usuario 5 - Completar y Eliminar Tareas (Prioridad: P5)
 
 El usuario necesita marcar tareas como completadas cuando las finaliza, y eliminar
 tareas que ya no son relevantes. La eliminación de tareas en progreso requiere
@@ -181,17 +212,19 @@ el sistema entrega valor desde antes de tener esta funcionalidad.
 - **RF-007**: El sistema DEBE mostrar el detalle completo de una tarea identificada por su ID.
 - **RF-008**: El sistema DEBE permitir actualizar el título y/o la prioridad de una tarea
   existente, actualizando también la fecha de modificación.
-- **RF-009**: El sistema DEBE permitir marcar una tarea como `done` mediante el comando `done`.
-- **RF-010**: El sistema DEBE solicitar confirmación explícita antes de eliminar una tarea
+- **RF-009**: El sistema DEBE permitir marcar una tarea como `in-progress` mediante el comando `start <id>`.
+- **RF-010**: El sistema DEBE permitir marcar una tarea como `done` mediante el comando `done <id>`.
+- **RF-011**: El sistema DEBE impedir que una tarea `done` vuelva a `in-progress`; el ciclo de vida es unidireccional: `pending` → `in-progress` → `done`.
+- **RF-012**: El sistema DEBE solicitar confirmación explícita antes de eliminar una tarea
   cuyo estado sea `in-progress`.
-- **RF-011**: El sistema DEBE terminar con código de salida `0` en operaciones exitosas y
+- **RF-013**: El sistema DEBE terminar con código de salida `0` en operaciones exitosas y
   `1` en cualquier error.
-- **RF-012**: El sistema NUNCA DEBE mostrar stack traces al usuario; los errores se presentan
+- **RF-014**: El sistema NUNCA DEBE mostrar stack traces al usuario; los errores se presentan
   como mensajes claros y accionables.
-- **RF-013**: El sistema DEBE crear automáticamente el directorio `~/.task-cli/` y la base
+- **RF-015**: El sistema DEBE crear automáticamente el directorio `~/.task-cli/` y la base
   de datos en la primera ejecución.
-- **RF-014**: Las listas de tareas DEBEN presentarse en formato de tabla con columnas alineadas.
-- **RF-015**: Los colores en la salida DEBEN usarse exclusivamente para indicar estados y
+- **RF-016**: Las listas de tareas DEBEN presentarse en formato de tabla con columnas alineadas.
+- **RF-017**: Los colores en la salida DEBEN usarse exclusivamente para indicar estados y
   prioridades (no para texto informativo general).
 
 ### Entidades Clave
@@ -220,8 +253,8 @@ el sistema entrega valor desde antes de tener esta funcionalidad.
   son comprensibles y sugieren una acción correctiva.
 - **CE-005**: Las tareas en progreso nunca se eliminan accidentalmente; la confirmación
   explícita es siempre requerida.
-- **CE-006**: Toda la lógica de negocio está cubierta por pruebas unitarias que se
-  ejecutan con un único comando.
+- **CE-006**: Toda la lógica de negocio está cubierta por pruebas unitarias con un mínimo
+  del **80% de cobertura de líneas**, ejecutables con un único comando (`dotnet test`).
 
 ---
 
@@ -238,3 +271,20 @@ el sistema entrega valor desde antes de tener esta funcionalidad.
 - El estado `in-progress` debe ser asignable por el usuario en futuras iteraciones,
   pero esta especificación solo requiere protección al eliminarlo (no el comando para
   asignarlo explícitamente).
+
+### Restricciones Técnicas
+
+- **Lenguaje**: C# con .NET (versión LTS más reciente).
+- **Persistencia**: SQLite vía Microsoft.Data.Sqlite o similar, almacenado en `~/.task-cli/tasks.db`.
+- **Distribución**: Publicación como `dotnet tool` global (`dotnet tool install -g task-cli`); requiere .NET runtime instalado en la máquina del usuario.
+- **Idioma de salida**: Todos los mensajes del CLI (confirmaciones, errores, cabeceras de tabla) se muestran en **inglés**.
+
+## Clarificaciones
+
+### Sesión 2026-05-18
+
+- Q: ¿Qué lenguaje/runtime se usará para implementar `task-cli`? → A: C# / .NET
+- Q: ¿En qué idioma deben mostrarse los mensajes de salida del CLI? → A: Inglés
+- Q: ¿Cómo se asigna el estado `in-progress` en esta iteración? → A: Agregar comando `task-cli start <id>`
+- Q: ¿Cómo debe distribuirse `task-cli`? → A: `dotnet tool install -g task-cli`
+- Q: ¿Qué umbral mínimo de cobertura de pruebas unitarias es aceptable? → A: 80% de cobertura de líneas
