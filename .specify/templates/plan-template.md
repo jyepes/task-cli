@@ -40,7 +40,23 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Verify compliance with the [project constitution](.specify/memory/constitution.md) (v1.0.0):
+
+- [ ] **I. Language & Runtime** — feature uses only .NET 10 / C#; TFM is `net10.0`.
+- [ ] **II. Flat Structure** — source organized under `commands/`, `db/`, `utils/` only;
+      no new top-level folders without a Complexity Tracking entry.
+- [ ] **III. Code Style** — PascalCase for types/methods, camelCase for locals;
+      file names match primary type.
+- [ ] **IV. Error Handling** — top-level catch in every command handler; no stack traces
+      to user; exit code 0/1 enforced.
+- [ ] **V. Unit Testing** — all business logic has at least one test; tests run with
+      `dotnet test`; DB tests use temp/in-memory SQLite.
+- [ ] **VI. No Unnecessary Deps** — no new NuGet packages without documented justification;
+      allowed without approval: `Microsoft.Data.Sqlite`, `System.CommandLine`, `xUnit`.
+- [ ] **VII. Terminal Output** — lists rendered as aligned tables; colors only for status
+      and priority; errors to `stderr`.
+- [ ] **VIII. SQLite Storage** — data file at `~/.task-cli/tasks.db`; directory
+      auto-created on first run; schema via idempotent DDL.
 
 ## Project Structure
 
@@ -65,39 +81,15 @@ specs/[###-feature]/
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+# task-cli flat structure (Constitution II)
+commands/       ← one .cs file per CLI command
+db/             ← schema creation, queries, migrations
+utils/          ← shared helpers (formatting, parsing, etc.)
 
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+tests/          ← xUnit project mirroring source layout
+├── commands/
+├── db/
+└── utils/
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real
