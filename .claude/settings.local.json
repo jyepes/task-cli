@@ -1,7 +1,28 @@
 {
   "permissions": {
     "allow": [
-      "Bash(Test-Path \"c:\\\\Users\\\\julio\\\\source\\\\repos\\\\SDD\\\\task-cli\\\\.specify\\\\extensions.yml\")"
+      "Bash(Test-Path \"c:\\\\Users\\\\julio\\\\source\\\\repos\\\\SDD\\\\task-cli\\\\.specify\\\\extensions.yml\")",
+      "Bash(powershell -File \".specify/scripts/powershell/setup-tasks.ps1\" -Json)",
+      "Bash(powershell -File \".specify/scripts/powershell/check-prerequisites.ps1\" -Json -RequireTasks -IncludeTasks)",
+      "Bash(dotnet --version)",
+      "Bash(dotnet --list-sdks)",
+      "Bash(dotnet new *)",
+      "Bash(dotnet sln *)",
+      "Bash(dotnet add *)",
+      "Bash(dotnet script *)",
+      "Read(//c/Users/julio/.nuget/packages/system.commandline/3.0.0-preview.4.26230.115/**)",
+      "Bash(1)",
+      "Bash(grep -E \"member name=\\\\\"\\(M|P\\):System\\\\.CommandLine\\\\.\\(Argument`1)",
+      "Bash(dotnet test *)",
+      "Bash(dotnet format *)",
+      "PowerShell($coverageFile = Get-ChildItem -Path \"c:\\\\Users\\\\julio\\\\source\\\\repos\\\\SDD\\\\task-cli\\\\tests\\\\TestResults\" -Recurse -Filter \"coverage.cobertura.xml\" | Sort-Object LastWriteTime -Descending | Select-Object -First 1; [xml]$xml = Get-Content $coverageFile.FullName; $summary = $xml.coverage; \"Line rate: $\\($summary.'line-rate'\\)\"; \"Branch rate: $\\($summary.'branch-rate'\\)\")",
+      "Bash(dotnet pack *)",
+      "Bash(dotnet tool *)",
+      "Bash(task-cli add *)",
+      "Bash(task-cli list *)",
+      "Bash(task-cli show *)",
+      "Bash(task-cli update *)",
+      "Bash(task-cli start *)"
     ]
   }
 }

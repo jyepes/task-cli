@@ -214,7 +214,7 @@ el sistema entrega valor desde antes de tener esta funcionalidad.
   existente, actualizando también la fecha de modificación.
 - **RF-009**: El sistema DEBE permitir marcar una tarea como `in-progress` mediante el comando `start <id>`.
 - **RF-010**: El sistema DEBE permitir marcar una tarea como `done` mediante el comando `done <id>`.
-- **RF-011**: El sistema DEBE impedir que una tarea `done` vuelva a `in-progress`; el ciclo de vida es unidireccional: `pending` → `in-progress` → `done`.
+- **RF-011**: El ciclo de vida de una tarea es unidireccional y no permite retrocesos: una tarea `done` NO PUEDE volver a `in-progress` ni a `pending`; una tarea `in-progress` NO PUEDE volver a `pending`. El atajo `pending` → `done` (sin pasar por `in-progress`) SÍ está permitido.
 - **RF-012**: El sistema DEBE solicitar confirmación explícita antes de eliminar una tarea
   cuyo estado sea `in-progress`.
 - **RF-013**: El sistema DEBE terminar con código de salida `0` en operaciones exitosas y
@@ -268,9 +268,7 @@ el sistema entrega valor desde antes de tener esta funcionalidad.
   es suficiente.
 - El comando `task-cli` se registra como ejecutable global tras la instalación; esta
   especificación no cubre el proceso de instalación/distribución.
-- El estado `in-progress` debe ser asignable por el usuario en futuras iteraciones,
-  pero esta especificación solo requiere protección al eliminarlo (no el comando para
-  asignarlo explícitamente).
+- El comando `task-cli start <id>` está incluido en esta especificación (ver §Clarificaciones y US4).
 
 ### Restricciones Técnicas
 
