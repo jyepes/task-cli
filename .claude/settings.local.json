@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Test-Path \"c:\\\\Users\\\\julio\\\\source\\\\repos\\\\SDD\\\\task-cli\\\\.specify\\\\extensions.yml\")"
+    ]
+  }
+}

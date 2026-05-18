@@ -1,14 +1,14 @@
 <!--
 INFORME DE SINCRONIZACIÓN
 ==========================
-Cambio de versión: 1.0.0 → 1.0.1
-Tipo de cambio: PATCH (traducción al español; sin cambios de contenido ni principios)
+Cambio de versión: 1.0.1 → 1.1.0
+Tipo de cambio: MENOR (nuevo principio IX — Idioma de Documentación)
 
 Principios modificados:
-  - Ninguno (solo traducción)
+  - IX. Idioma de Documentación (NUEVO)
 
 Plantillas revisadas:
-  ✅ .specify/templates/plan-template.md — sin cambios requeridos
+  ✅ .specify/templates/plan-template.md — agregar gate IX en Constitution Check
   ✅ .specify/templates/tasks-template.md — sin cambios requeridos
   ✅ .specify/templates/spec-template.md — sin cambios requeridos
 
@@ -149,6 +149,20 @@ se respalda trivialmente y es apropiado para un gestor de tareas personal.
 Almacenarlo en el directorio home del usuario sigue las convenciones CLI y
 evita problemas de permisos.
 
+### IX. Idioma de Documentación
+
+Toda la documentación generada por Spec Kit — incluyendo `plan.md`, `research.md`,
+`data-model.md`, archivos en `contracts/`, `quickstart.md` y `tasks.md` — DEBE estar
+escrita en **español**.
+
+Los nombres de archivos, identificadores de código fuente, mensajes de commit y
+convenciones técnicas estándar permanecen en inglés. Solo el contenido en prosa de los
+documentos de especificación y diseño es en español.
+
+**Justificación**: El equipo trabaja en español como idioma principal. Mantener la
+documentación en español reduce la fricción cognitiva y garantiza que todos los
+participantes puedan contribuir sin barreras de idioma.
+
 ## Gobernanza
 
 - Esta constitución reemplaza todas las demás convenciones de código documentadas
@@ -164,4 +178,4 @@ evita problemas de permisos.
 - El cumplimiento se verifica durante la revisión del plan (gate de Verificación
   de Constitución en `plan.md`) antes de comenzar la implementación.
 
-**Versión**: 1.0.1 | **Ratificado**: 2026-05-17 | **Última enmienda**: 2026-05-17
+**Versión**: 1.1.0 | **Ratificado**: 2026-05-17 | **Última enmienda**: 2026-05-18
