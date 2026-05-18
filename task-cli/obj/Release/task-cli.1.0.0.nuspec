@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>task-cli</id>
+    <version>1.0.0</version>
+    <authors>task-cli</authors>
+    <description>Personal task manager CLI</description>
+    <packageTypes>
+      <packageType name="DotnetTool" />
+    </packageTypes>
+    <repository type="git" commit="9a9fee273a6eda9daec9cb00328f14c211888543" />
+  </metadata>
+  <files>
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\obj\Release\net10.0\DotnetToolSettings.xml" target="tools\net10.0\any\DotnetToolSettings.xml" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\Microsoft.Data.Sqlite.dll" target="tools\net10.0\any\Microsoft.Data.Sqlite.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\SQLitePCLRaw.batteries_v2.dll" target="tools\net10.0\any\SQLitePCLRaw.batteries_v2.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\SQLitePCLRaw.core.dll" target="tools\net10.0\any\SQLitePCLRaw.core.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\SQLitePCLRaw.provider.e_sqlite3.dll" target="tools\net10.0\any\SQLitePCLRaw.provider.e_sqlite3.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\System.CommandLine.dll" target="tools\net10.0\any\System.CommandLine.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\task-cli.deps.json" target="tools\net10.0\any\task-cli.deps.json" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\task-cli.dll" target="tools\net10.0\any\task-cli.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\task-cli.pdb" target="tools\net10.0\any\task-cli.pdb" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\task-cli.runtimeconfig.json" target="tools\net10.0\any\task-cli.runtimeconfig.json" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\cs\System.CommandLine.resources.dll" target="tools\net10.0\any\cs\System.CommandLine.resources.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\de\System.CommandLine.resources.dll" target="tools\net10.0\any\de\System.CommandLine.resources.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\es\System.CommandLine.resources.dll" target="tools\net10.0\any\es\System.CommandLine.resources.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\fr\System.CommandLine.resources.dll" target="tools\net10.0\any\fr\System.CommandLine.resources.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\it\System.CommandLine.resources.dll" target="tools\net10.0\any\it\System.CommandLine.resources.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\ja\System.CommandLine.resources.dll" target="tools\net10.0\any\ja\System.CommandLine.resources.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\ko\System.CommandLine.resources.dll" target="tools\net10.0\any\ko\System.CommandLine.resources.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\pl\System.CommandLine.resources.dll" target="tools\net10.0\any\pl\System.CommandLine.resources.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\pt-BR\System.CommandLine.resources.dll" target="tools\net10.0\any\pt-BR\System.CommandLine.resources.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\browser-wasm\nativeassets\net9.0\e_sqlite3.a" target="tools\net10.0\any\runtimes\browser-wasm\nativeassets\net9.0\e_sqlite3.a" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\linux-arm64\native\libe_sqlite3.so" target="tools\net10.0\any\runtimes\linux-arm64\native\libe_sqlite3.so" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\linux-armel\native\libe_sqlite3.so" target="tools\net10.0\any\runtimes\linux-armel\native\libe_sqlite3.so" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\linux-arm\native\libe_sqlite3.so" target="tools\net10.0\any\runtimes\linux-arm\native\libe_sqlite3.so" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\linux-mips64\native\libe_sqlite3.so" target="tools\net10.0\any\runtimes\linux-mips64\native\libe_sqlite3.so" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\linux-musl-arm64\native\libe_sqlite3.so" target="tools\net10.0\any\runtimes\linux-musl-arm64\native\libe_sqlite3.so" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\linux-musl-arm\native\libe_sqlite3.so" target="tools\net10.0\any\runtimes\linux-musl-arm\native\libe_sqlite3.so" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\linux-musl-riscv64\native\libe_sqlite3.so" target="tools\net10.0\any\runtimes\linux-musl-riscv64\native\libe_sqlite3.so" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\linux-musl-s390x\native\libe_sqlite3.so" target="tools\net10.0\any\runtimes\linux-musl-s390x\native\libe_sqlite3.so" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\linux-musl-x64\native\libe_sqlite3.so" target="tools\net10.0\any\runtimes\linux-musl-x64\native\libe_sqlite3.so" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\linux-ppc64le\native\libe_sqlite3.so" target="tools\net10.0\any\runtimes\linux-ppc64le\native\libe_sqlite3.so" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\linux-riscv64\native\libe_sqlite3.so" target="tools\net10.0\any\runtimes\linux-riscv64\native\libe_sqlite3.so" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\linux-s390x\native\libe_sqlite3.so" target="tools\net10.0\any\runtimes\linux-s390x\native\libe_sqlite3.so" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\linux-x64\native\libe_sqlite3.so" target="tools\net10.0\any\runtimes\linux-x64\native\libe_sqlite3.so" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\linux-x86\native\libe_sqlite3.so" target="tools\net10.0\any\runtimes\linux-x86\native\libe_sqlite3.so" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib" target="tools\net10.0\any\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib" target="tools\net10.0\any\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\osx-arm64\native\libe_sqlite3.dylib" target="tools\net10.0\any\runtimes\osx-arm64\native\libe_sqlite3.dylib" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\osx-x64\native\libe_sqlite3.dylib" target="tools\net10.0\any\runtimes\osx-x64\native\libe_sqlite3.dylib" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\win-arm64\native\e_sqlite3.dll" target="tools\net10.0\any\runtimes\win-arm64\native\e_sqlite3.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\win-arm\native\e_sqlite3.dll" target="tools\net10.0\any\runtimes\win-arm\native\e_sqlite3.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\win-x64\native\e_sqlite3.dll" target="tools\net10.0\any\runtimes\win-x64\native\e_sqlite3.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\runtimes\win-x86\native\e_sqlite3.dll" target="tools\net10.0\any\runtimes\win-x86\native\e_sqlite3.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\ru\System.CommandLine.resources.dll" target="tools\net10.0\any\ru\System.CommandLine.resources.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\tr\System.CommandLine.resources.dll" target="tools\net10.0\any\tr\System.CommandLine.resources.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\zh-Hans\System.CommandLine.resources.dll" target="tools\net10.0\any\zh-Hans\System.CommandLine.resources.dll" />
+    <file src="C:\Users\julio\source\repos\SDD\task-cli\task-cli\bin\Release\net10.0\publish\zh-Hant\System.CommandLine.resources.dll" target="tools\net10.0\any\zh-Hant\System.CommandLine.resources.dll" />
+  </files>
+</package>
