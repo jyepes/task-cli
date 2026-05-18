@@ -1,0 +1,33 @@
+# Build outputs
+bin/
+obj/
+
+# NuGet packages
+*.nupkg
+nupkg/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.iml
+
+# Test results
+TestResults/
+coverage/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# dotnet tool install local
+.config/
+
+# Environment
+*.env
+*.env.*
